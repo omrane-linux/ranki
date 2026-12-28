@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+:root {
+  /* Lighter Template Exact Design Tokens */
+  --rl-bg: #f4f4f5;
+  --rl-surface: #ffffff;
+  --rl-ink: #09090b;
+  --rl-ink-secondary: #3f3f46;
+  --rl-ink-muted: #71717a;
+  --rl-ink-subtle: #a1a1aa;
+  --rl-border: #e4e4e7;
+  --rl-border-strong: #d4d4d8;
+  --rl-accent: #2559ed;
+  --rl-accent-hover: #1d4ed8;
+  --rl-accent-soft: #eff4ff;
+  --rl-cyan: #38bdf8;
+  --rl-indigo: #0a1147;
+  --rl-violet: #8b7cf6;
+
+  --rl-radius-card: 28px;
+  --rl-radius-inner: 20px;
+  --rl-radius-pill: 9999px;
+
+  /* Tactile 3D button shadows from Lighter reference CSS */
+  --rl-shadow-btn-dark: 0 3px 0 0 #080808, 0 -1px 0 0 rgba(255, 255, 255, 0.28) inset,
+    0 2.76px 2.21px rgba(0, 0, 0, 0.12), 0 7px 5px rgba(0, 0, 0, 0.13), 0 12px 10px rgba(0, 0, 0, 0.14);
+  --rl-shadow-btn-light: 0 3px 0 0 #e4e4e7, 0 -1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 2.76px 2.21px rgba(0, 0, 0, 0.05), 0 7px 10px rgba(0, 0, 0, 0.06);
+  --rl-shadow-card: 0 4px 36px rgba(0, 0, 0, 0.05);
+  --rl-shadow-float: 0 16px 40px rgba(9, 9, 11, 0.1);
+}
+
+@theme inline {
+  --color-rl-bg: #f4f4f5;
+  --color-rl-ink: #09090b;
+  --color-rl-accent: #2559ed;
+  --color-rl-border: #e4e4e7;
+  --font-sans: var(--font-dm-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--rl-bg);
+  color: var(--rl-ink);
+  font-family: var(--font-dm-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Outer frame rhythm matching Lighter Webflow template */
+.rl-shell {
+  width: 100%;
+  max-width: 1408px;
+  margin-inline: auto;
+  padding-inline: 12px;
+  scroll-margin-top: 92px;
+}
+
+@media (min-width: 640px) {
+  .rl-shell {
+    padding-inline: 18px;
+  }
+}
+
+.rl-card {
+  border-radius: var(--rl-radius-card);
+  border: 1px solid rgba(228, 228, 231, 0.85);
+  background-color: var(--rl-surface);
+  box-shadow: var(--rl-shadow-card);
+}
+
+/* Subtle dot-grid texture used across Lighter's Hero, CTA, and Footer */
+.rl-dot-grid {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.rl-dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Signature Lighter Cyan → Cobalt → Deep Navy → Lavender Mesh Gradient */
+.rl-mesh-showcase {
+  background:
+    radial-gradient(ellipse 68% 72% at 92% 10%, #26b7e8 0%, transparent 58%),
+    radial-gradient(ellipse 58% 68% at 10% 35%, #b694fa 0%, transparent 55%),
+    radial-gradient(ellipse 75% 80% at 50% 95%, #071248 0%, transparent 72%),
+    linear-gradient(135deg, #9ad3f5 0%, #2559ed 48%, #070d3e 100%);
+}
+
+.rl-mesh-impact {
+  background:
+    radial-gradient(ellipse 75% 75% at 88% 92%, #47c5f1 0%, transparent 52%),
+    radial-gradient(ellipse 65% 65% at 22% 12%, #1a2d9c 0%, transparent 58%),
+    linear-gradient(145deg, #020312 0%, #070f42 52%, #0c3d99 100%);
+}
+
+.rl-mesh-cta {
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 100%, #7fd4f2 0%, transparent 58%),
+    radial-gradient(ellipse 55% 65% at 94% 25%, #a78bfa 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 12% 30%, #1630b8 0%, transparent 58%),
+    linear-gradient(180deg, #04051c 0%, #0d1c6e 56%, #2559ed 100%);
+}
+
+.rl-footer-dark {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(37, 89, 237, 0.14), transparent 60%),
+    linear-gradient(180deg, #101014 0%, #09090b 100%);
+}
+
+/* Lighter Typography Scale */
+.rl-h1 {
+  font-size: clamp(2.65rem, 6.4vw, 5.75rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  color: #18181b;
+}
+
+.rl-h2 {
+  font-size: clamp(2rem, 4.1vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
+  color: #09090b;
+}
+
+.rl-h3 {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #09090b;
+}
+
+/* Tactile 3D Pill Buttons */
+.rl-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #27272a 0%, #09090b 100%);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--rl-shadow-btn-dark);
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rl-btn-dark:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.rl-btn-dark:active {
+  transform: translateY(1px);
+}
+
+.rl-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #09090b;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 13px 24px;
+  border: 1px solid #e4e4e7;
+  box-shadow: var(--rl-shadow-btn-light);
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rl-btn-light:hover {
+  transform: translateY(-1px);
+  background: #fafafa;
+  border-color: #d4d4d8;
+}
+
+.rl-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  transition: background-color 160ms ease, transform 160ms ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rl-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Rolling text hover animation from Lighter */
+.rl-roll {
+  position: relative;
+  display: inline-block;
+  height: 1.35em;
+  overflow: hidden;
+  line-height: 1.35em;
+  vertical-align: middle;
+}
+
+.rl-roll-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rl-roll-inner > span {
+  display: block;
+  flex-shrink: 0;
+  height: 1.35em;
+  line-height: 1.35em;
+}
+
+.group:hover .rl-roll-inner,
+.rl-roll:hover .rl-roll-inner {
+  transform: translateY(-50%);
+}
+
+/* Continuous Marquee */
+@keyframes rl-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.rl-marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.rl-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: rl-marquee 30s linear infinite;
+}
+
+.rl-marquee-mask:hover .rl-marquee-track {
+  animation-play-state: paused;
+}
+
+.rl-marquee-slow {
+  animation-duration: 44s;
+}
+
+/* Smooth progress bar */
+@keyframes rl-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.rl-progress-bar {
+  animation: rl-progress 5.5s linear infinite;
+}
+
+/* Inline floating badge glow */
+.rl-inline-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 25%, #60a5fa 0%, #2559ed 38%, #09090b 85%);
+  box-shadow: 0 10px 26px rgba(37, 89, 237, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+}
+
+.rl-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 55%, #dbeafe 100%);
+  border: 1px solid rgba(37, 89, 237, 0.18);
+  box-shadow: 0 10px 26px rgba(37, 89, 237, 0.16), inset 0 1px 4px rgba(255, 255, 255, 0.9);
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .rl-faq-plus {
+  transform: rotate(45deg);
+}
